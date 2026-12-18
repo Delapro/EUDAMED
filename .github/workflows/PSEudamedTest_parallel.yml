@@ -33,6 +33,10 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v7
+
+      - name: Setup PowerShell
+        uses: PSModule/Install-PowerShell@v1
+  
       - id: plan
         name: Nur passende terminale EMDN-Gruppen planen
         shell: pwsh
@@ -56,6 +60,10 @@ jobs:
       TEST_SCRIPT: ${{ matrix.script }}
     steps:
       - uses: actions/checkout@v7
+
+      - name: Setup PowerShell
+        uses: PSModule/Install-PowerShell@v1
+  
       - name: PowerShell-Skript ausfuehren
         shell: pwsh
         run: |
@@ -97,6 +105,10 @@ jobs:
       CND_BEZEICHNUNG: ${{ matrix.bezeichnung }}
     steps:
       - uses: actions/checkout@v7
+      
+      - name: Setup PowerShell
+        uses: PSModule/Install-PowerShell@v1
+        
       - name: CND vollstaendig erneut von EUDAMED laden
         shell: pwsh
         run: |
@@ -129,6 +141,10 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v7
+
+      - name: Setup PowerShell
+        uses: PSModule/Install-PowerShell@v1
+  
       - name: Alle verfuegbaren CND-Manifeste laden
         uses: actions/download-artifact@v8
         with:
@@ -158,6 +174,10 @@ jobs:
       BATCH_SIZE: ${{ matrix.batchSize }}
     steps:
       - uses: actions/checkout@v7
+
+      - name: Setup PowerShell
+        uses: PSModule/Install-PowerShell@v1
+  
       - name: Herstellerliste dieser CND laden
         if: ${{ matrix.code != 'NONE' }}
         uses: actions/download-artifact@v8
@@ -194,6 +214,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
+      - name: Setup PowerShell
+        uses: PSModule/Install-PowerShell@v1
+  
       - name: Alle vorhandenen Artifacts laden
         uses: actions/download-artifact@v8
         continue-on-error: true
