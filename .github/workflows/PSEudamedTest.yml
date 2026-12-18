@@ -25,24 +25,8 @@ jobs:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v7
 
-      - name: Upgrade to latest powershell on Linux
-        if: false
-        run: |
-          # docs: https://learn.microsoft.com/de-de/powershell/scripting/install/install-other-linux?view=powershell-7.3#installation-using-a-binary-archive-file
-          # Download the powershell '.tar.gz' archive
-          # offiziell: curl -L -o /tmp/powershell.tar.gz https://github.com/PowerShell/PowerShell/releases/download/v7.5.0/powershell-7.5.0-linux-x64.tar.gz
-          # curl -L -o /tmp/powershell.tar.gz https://github.com/PowerShell/PowerShell/releases/download/v7.6.0-preview.6/powershell-7.6.0-preview.6-linux-x64.tar.gz
-          curl -L -o /tmp/powershell.tar.gz https://github.com/PowerShell/PowerShell/releases/download/v7.6.0-rc.1/powershell-7.6.0-rc.1-linux-x64.tar.gz
-          # Create the target folder where powershell will be placed
-          sudo mkdir -p /opt/microsoft/powershell/7
-          # Expand powershell to the target folder
-          sudo tar zxf /tmp/powershell.tar.gz -C /opt/microsoft/powershell/7
-          # Set execute permissions
-          sudo chmod +x /opt/microsoft/powershell/7/pwsh
-          # not necessary:
-          # Create the symbolic link that points to pwsh
-          # sudo ln -s /opt/microsoft/powershell/7/pwsh /usr/bin/pwsh
-
+      - name: Setup PowerShell
+        uses: PSModule/Install-PowerShell@v1
 
       # Skript ausführen
       - name: PSEudamed.PS1 laden und Abfragen ausführen
